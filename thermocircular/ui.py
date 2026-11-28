@@ -97,7 +97,7 @@ def option_labels(options, translate):
 def svg_asset(filename, paused=False):
     svg = (ROOT / "assets" / filename).read_text(encoding="utf-8")
     if paused:
-        svg = svg.replace("</style>", ".pulse { animation-play-state: paused; }\n</style>")
+        svg = svg.replace("</style>", ".pulse, .rotor { animation-play-state: paused; }\n</style>")
     return "data:image/svg+xml;base64," + b64encode(svg.encode()).decode("ascii")
 
 

@@ -26,6 +26,10 @@ def hero(*, show_lab=False):
     )
     paused = st.session_state.get("campus_motion_paused", False)
     source = svg_asset("campus-flow.svg", paused)
+    still = source if paused else svg_asset("campus-flow.svg", True)
+    equipment = (tr("Grid", "Netz"), tr("Servers", "Server"),
+                 tr("Heat pump", "Wärme\u00adpumpe"), tr("Heat user", "Ab\u00adnehmer"))
+    equipment_labels = "".join(f"<span>{escape(label)}</span>" for label in equipment)
     mark = svg_asset("thermocircular-mark.svg")
     alt = tr("Conceptual data centre with server racks, a heat pump, and pipes serving external buildings.",
              "Schematisches Rechenzentrum mit Serverracks, Wärmepumpe und Leitungen zu externen Gebäuden.")
@@ -37,11 +41,13 @@ def hero(*, show_lab=False):
             <span>TU Wien (Technische Universität Wien)</span></div>
         </div>
         <figure class="tc-campus">
-          <img src="{source}" alt="{escape(alt)}">
+          <img class="tc-motion-art" src="{source}" alt="{escape(alt)}">
+          <img class="tc-still-art" src="{still}" alt="{escape(alt)}">
+          <div class="tc-equipment">{equipment_labels}</div>
           <figcaption>
             <span class="tc-electric-flow">{escape(tr("Grid power", "Netzstrom"))}</span>
             <span class="tc-heat-flow">{escape(tr("Recovered heat", "Abwärme"))}</span>
-            <span class="tc-return-flow">{escape(tr("Cooling return", "Kühlrücklauf"))}</span>
+            <span class="tc-return-flow">{escape(tr("Return water", "Rücklaufwasser"))}</span>
           </figcaption>
         </figure>
         <div class="tc-brief"><dl>{rows}</dl></div>

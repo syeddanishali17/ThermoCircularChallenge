@@ -138,7 +138,17 @@ body:has(.tc-context[lang="de"]) [data-testid="stSidebarCollapseButton"] button:
   border: 1px solid #2c4b45; border-radius: .78rem;
 }
 .tc-campus img { width: 100%; display: block; }
-.tc-campus figcaption { display: flex; flex-wrap: wrap; gap: .4rem .9rem; justify-content: center; }
+.tc-campus .tc-still-art { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .tc-campus .tc-motion-art { display: none; }
+  .tc-campus .tc-still-art { display: block; }
+}
+.tc-equipment {
+  display: grid; grid-template-columns: 22% 37% 21% 20%; text-align: center;
+  color: #f1f7f4; font-size: .93rem; font-weight: 650; line-height: 1.25;
+}
+.tc-equipment span { min-width: 0; overflow-wrap: anywhere; }
+.tc-campus figcaption { border-top: 1px solid #44615a; margin-top: .8rem; padding-top: .65rem; display: flex; flex-wrap: wrap; gap: .4rem .9rem; justify-content: center; }
 .tc-campus figcaption span { font-size: .875rem; color: #edf2ef; }
 .tc-campus figcaption span::before {
   content: ""; display: inline-block; width: .7rem; height: .21rem; vertical-align: .18rem;
@@ -147,6 +157,7 @@ body:has(.tc-context[lang="de"]) [data-testid="stSidebarCollapseButton"] button:
 .tc-electric-flow { --flow: #9bdbff; }
 .tc-heat-flow { --flow: #ffd29b; }
 .tc-return-flow { --flow: #8df4d1; }
+.tc-campus .tc-return-flow::before { background: none; height: 0; border-top: 2px dashed var(--flow); }
 .st-key-campus_animation_control [data-testid='stColumn']:last-child [data-testid='stButton'] { text-align: right; }
 .st-key-campus_animation_control button { border-color: var(--line); }
 @media (prefers-reduced-motion: reduce) { .st-key-campus_motion { display: none; } }
