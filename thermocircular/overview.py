@@ -11,7 +11,7 @@ from .model import comparator, nameplate, simulate
 from .ui import BACKUP, BLUE, HEAT, INK, activate_preset, baseline, engineering_markup, fmt, navigate, note, option_labels, svg_asset, tr, workspace_bar
 
 
-def hero():
+def hero(*, show_lab=False):
     details = (
         (tr("Initial computing capacity", "IT-Leistung zum Start"), "50 MW"),
         (tr("Computing capacity at full build", "IT-Leistung im Vollausbau"), "75 MW"),
@@ -47,9 +47,16 @@ def hero():
         <div class="tc-brief"><dl>{rows}</dl></div>
     </section>""")
     with st.container(key="campus_animation_control"):
-        st.button(tr("Play campus animation", "Campus-Animation abspielen") if paused
+        if show_lab:
+            lab, motion = st.columns(2)
+            lab.button(tr("Open scenario lab", "Szenarien öffnen"), type="primary", on_click=navigate,
+                       args=("Scenario lab",), icon=":material/tune:")
+        else:
+            motion = st
+        motion.button(tr("Play campus animation", "Campus-Animation abspielen") if paused
                   else tr("Pause campus animation", "Campus-Animation pausieren"),
                   key="campus_motion", on_click=toggle_campus_motion,
+                  icon=":material/play_arrow:" if paused else ":material/pause:",
                   help=tr("Start or stop the moving energy flows in the campus illustration.",
                           "Die animierten Energieflüsse in der Campusgrafik starten oder anhalten."))
 
@@ -106,18 +113,24 @@ def project_story():
         delivered = fmt(one["delivered_heat_GWhth"])
         first_npv = fmt(one["heat_15y_NPV_MEUR"] - zero["heat_15y_NPV_MEUR"], signed=True)
         extra = fmt(two["delivered_heat_GWhth"] - one["delivered_heat_GWhth"])
-        npv_loss = fmt(one["heat_15y_NPV_MEUR"] - two["heat_15y_NPV_MEUR"])
+        second_npv = fmt(two["heat_15y_NPV_MEUR"] - one["heat_15y_NPV_MEUR"], signed=True)
         with st.container(key="module_decision"):
-            st.markdown(tr(
-                f"In the **audited baseline**, the first 5 MW thermal module delivers **{delivered} GWh of heat per year** "
-                f"and has a 15-year net present value of **{first_npv} million euro**. A second module adds "
-                f"**{extra} GWh of heat per year** and reduces that value by **{npv_loss} million euro**. "
-                "Expansion depends on metered demand, available grid capacity and costs.",
-                f"In der **geprüften Referenz** liefert das erste Modul mit 5 MW Wärmeleistung **{delivered} GWh Wärme pro Jahr** "
-                f"bei einem Kapitalwert von **{first_npv} Millionen Euro** über 15 Jahre. Ein zweites Modul liefert "
-                f"zusätzlich **{extra} GWh Wärme pro Jahr** und senkt den Kapitalwert um **{npv_loss} Millionen Euro**. "
-                "Der Ausbau hängt vom gemessenen Bedarf, der verfügbaren Netzleistung und den Kosten ab.",
-            ))
+            caption = tr("What each module adds in the audited baseline",
+                         "Beitrag jedes Moduls in der geprüften Referenz")
+            headers = (tr("Installation step", "Ausbauschritt"), tr("Additional heat per year", "Zusätzliche Wärme pro Jahr"),
+                       tr("Change in 15-year net present value", "Änderung des Kapitalwerts über 15 Jahre"))
+            rows = ((tr("First module", "Erstes Modul"), delivered, first_npv),
+                    (tr("Second module", "Zweites Modul"), extra, second_npv))
+            head = "".join(f'<th scope="col">{escape(title)}</th>' for title in headers)
+            money = tr("€m", "Mio. €")
+            body = "".join(f'<tr><th scope="row">{escape(label)}</th><td>{heat} GWh</td>'
+                           f'<td>{value} {money}</td></tr>' for label, heat, value in rows)
+            st.html(f'<table class="tc-decision"><caption>{escape(caption)}</caption>'
+                    f'<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>')
+            st.markdown(tr("Start with one 5 MW thermal module. In the model, the second delivers less additional heat "
+                           "and lowers the investment value. Reassess expansion once customer demand, grid capacity and costs are confirmed.",
+                           "Zunächst ist ein Modul mit 5 MW Wärmeleistung vorgesehen. Im Modell liefert das zweite Modul weniger zusätzliche Wärme "
+                           "und senkt den Kapitalwert. Der Ausbau wird erneut geprüft, sobald Abnahmebedarf, Netzkapazität und Kosten feststehen."))
         with st.expander(tr("Renewable power, hardware and site choice", "Erneuerbarer Strom, Hardware und Standortwahl")):
             st.markdown(tr(
                 "- **Renewable power.** Use on-site solar and check how much of the remaining electricity demand can be matched with contracted renewable generation each hour.\n"
@@ -253,12 +266,11 @@ def campus_schematic():
 
 
 def page(run):
-    hero()
+    hero(show_lab=True)
     project_story()
-    st.subheader(tr("Explore the model", "Das Modell erkunden"))
+    st.subheader(tr("Test a change in operating conditions", "Geänderte Betriebsbedingungen testen"))
     with st.container(key="overview_actions"):
-        left, right, third = st.columns(3)
-        left.button(tr("Open scenario lab", "Szenarien öffnen"), type="primary", on_click=navigate, args=("Scenario lab",), width="stretch")
+        right, third = st.columns(2)
         right.button(tr("Winter price stress", "Winter-Strompreis"), on_click=activate_preset,
                      args=("High winter price", "Heat dispatch"), width="stretch",
                      help=tr("Show how higher winter electricity prices affect when the heat pump runs.",

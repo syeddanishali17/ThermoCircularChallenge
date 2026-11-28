@@ -67,13 +67,13 @@ def test_project_story_keeps_baseline_after_scenario_change(app):
     assert app.session_state["custom_run"] is not None
     app.selectbox(key="section_picker").set_value("Overview").run()
     assert "The challenge" in [item.value for item in app.subheader]
-    summary = next(item.value for item in app.markdown if "audited baseline" in item.value)
-    assert all(number in summary for number in ("27.63", "+0.36", "10.18", "2.01"))
+    summary = next(item.proto.body for item in app.get("html") if "audited baseline" in item.proto.body)
+    assert all(number in summary for number in ("27.63", "+0.36", "10.18", "−2.01"))
 
     app.selectbox(key="language").set_value("Deutsch").run()
     assert "Die Herausforderung" in [item.value for item in app.subheader]
-    summary = next(item.value for item in app.markdown if "geprüften Referenz" in item.value)
-    assert all(number in summary for number in ("27,63", "+0,36", "10,18", "2,01"))
+    summary = next(item.proto.body for item in app.get("html") if "geprüften Referenz" in item.proto.body)
+    assert all(number in summary for number in ("27,63", "+0,36", "10,18", "−2,01"))
     app.selectbox(key="section_picker").set_value("Evidence & exports").run()
     assert any("ohne Sommerzeitumstellung" in item.value for item in app.markdown)
     assert any(app.session_state["custom_run"].id in item.value for item in app.json)
