@@ -1,75 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 38 540 150" role="img">
-  <title>Conceptual ThermoCircular data centre</title>
-  <desc>Electricity flows from the grid to the server hall. Warm liquid flows to the heat pump. The heat pump feeds the district heating network.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 405" role="img">
+  <title>ThermoCircular campus operating concept</title>
+  <desc>A cutaway of the liquid-cooled server hall shows rooftop solar, independent dry coolers, the heat pump and the metered connection to a nearby heat user.</desc>
   <defs>
-    <linearGradient id="rack" x2="0" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="#2a4561"/><stop offset="1" stop-color="#132b42"/>
-    </linearGradient>
-    <linearGradient id="pad" x2="1" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="#20394f"/><stop offset="1" stop-color="#142b40"/>
-    </linearGradient>
-    <g id="server">
-      <path d="m0 0 12-8 32 0-12 8Z" fill="#395a76"/>
-      <path d="M32 0 44-8v66l-12 8Z" fill="#14283c" stroke="#3f6380"/>
-      <rect width="32" height="66" rx="2" fill="url(#rack)" stroke="#4f7893"/>
-      <path d="M5 11h22M5 22h22M5 33h22M5 44h22M5 55h22" stroke="#7596ac" stroke-opacity=".55"/>
-      <g fill="#79ebc5"><circle cx="7" cy="8" r="1.4"/><circle cx="7" cy="19" r="1.4"/><circle cx="7" cy="30" r="1.4"/><circle cx="7" cy="41" r="1.4"/><circle cx="7" cy="52" r="1.4"/></g>
-    </g>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d9eef4"/><stop offset="1" stop-color="#f9f9ed"/></linearGradient>
+    <linearGradient id="metal"><stop stop-color="#739397"/><stop offset=".45" stop-color="#e8eeeb"/><stop offset="1" stop-color="#8da8a7"/></linearGradient>
+    <pattern id="roof" width="18" height="16" patternUnits="userSpaceOnUse"><rect width="18" height="16" fill="#497d99"/><path d="M0 0h18M0 0v16" stroke="#b6d6dd" stroke-width="2"/></pattern>
+    <pattern id="tray" width="40" height="10" patternUnits="userSpaceOnUse"><rect width="40" height="10" fill="#354d5c"/><path d="M2 8h35M4 3h18" stroke="#829fa9"/><circle cx="32" cy="4" r="1.4" fill="#9ce1b2"/></pattern>
+    <pattern id="glass" width="25" height="24" patternUnits="userSpaceOnUse"><rect width="25" height="24" fill="#b2d1d6"/><path d="M0 0h25v24" fill="none" stroke="#e6eeea" stroke-width="5"/></pattern>
+    <g id="rack"><path d="m0 0 11-7h40L40 0Z" fill="#a8bdc4"/><path d="m40 0 11-7v77l-11 7Z" fill="#576f7d"/><rect width="40" height="77" rx="2" fill="#253e4b"/><rect x="3" y="5" width="33" height="64" fill="url(#tray)"/></g>
+    <g id="fan"><circle r="15" fill="#dce8e6" stroke="#678184" stroke-width="2"/><g class="rotor" fill="#597e81"><path id="blade" d="M0 0C-8 0-14-5-10-9-5-13 1-6 0 0Z"/><use href="#blade" transform="rotate(90)"/><use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(270)"/></g><circle r="3" fill="#e2ebe6"/></g>
+    <g id="tree"><ellipse cy="2" rx="15" ry="4" fill="#a7bba7"/><path d="M0 1v-28" stroke="#6f7562" stroke-width="3"/><path d="M-2-10c-17 1-16-18-9-22-3-13 13-19 19-9 14 1 14 18 7 21 0 8-9 13-17 10Z" fill="#96b89b"/><path d="M1-13v-20m0 11 6-6" stroke="#648f79" fill="none"/></g>
+    <path id="supply" d="M74 283v25h117l31-18h79"/>
+    <path id="collect" d="M309 277h115l26-16h53"/>
+    <path id="export" d="M587 265h24v48h91l30-18h43v-39"/>
+    <path id="return" d="M785 256v48h-51l-30 18H600v-47h-13"/>
+    <path id="bypass" d="M403 277v-58l26-15v-57"/>
+    <path id="cool" d="M440 147v65l-26 15v60H310"/>
   </defs>
   <style>
-    .pulse { stroke-dasharray: 2 28; animation: flow 1.8s linear infinite; }
-    .thermal { stroke-dasharray: 8 22; animation-duration: 2.5s; }
-    .return { stroke-dasharray: 3 27; animation-duration: 3s; }
-    .rotor { transform-origin: 22px 29px; animation: rotate 7s linear infinite; }
-    @keyframes flow { to { stroke-dashoffset: -30; } }
-    @keyframes rotate { to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) { .pulse, .rotor { animation: none; } }
+    .pipe { fill:none; stroke-linejoin:round; stroke-linecap:round; stroke-width:6 }
+    .pulse { stroke-width:3; stroke-dasharray:6 25; animation:travel 2s linear infinite }
+    .exhaust { fill:none; stroke:#548884; stroke-width:2.4; stroke-linecap:round; stroke-dasharray:6 16; animation:vent 3s linear infinite }
+    .offline .exhaust { animation-duration:1.6s }
+    .rotor { animation:spin 4s linear infinite }
+    .offline .delivery { opacity:.28 }
+    .offline .delivery .pulse,.outage-only { display:none }
+    .offline .outage-only { display:inline }
+    .offline .cooling .pulse { animation-duration:1.2s }
+    @keyframes travel { to { stroke-dashoffset:-31 } }
+    @keyframes vent { to { stroke-dashoffset:-22 } }
+    @keyframes spin { to { transform:rotate(360deg) } }
+    @media(prefers-reduced-motion:reduce){.rotor,.pulse,.exhaust{animation:none}}
   </style>
-  <path d="M19 133 142 66h375l-8 62-104 56H38Z" fill="url(#pad)" stroke="#31526b"/>
-  <g stroke="#3c5970" stroke-opacity=".48" fill="none">
-    <path d="M42 166h393M31 151h430M64 132h435M91 115h402M115 97h382"/>
-    <path d="m80 134 124-67m-88 123L344 67m-170 124L402 67m-172 124L458 67m-170 124L514 67"/>
+  <rect width="900" height="405" fill="url(#sky)"/>
+  <circle cx="760" cy="58" r="25" fill="#ffefc5"/>
+  <path d="M0 160Q70 111 143 131T287 118Q370 87 444 115T625 91Q703 70 757 90T900 71v128H0Z" fill="#cadaCF"/>
+  <path d="M0 172q150-42 253-19t205-15q100-36 198-10t244-22v98H0Z" fill="#b2c9bc"/>
+  <path d="M0 191 900 150v255H0Z" fill="#eef1e6"/>
+  <path d="m15 307 156-97h619l99 66-156 93H113Z" fill="#d2ded2"/>
+  <path d="m15 302 156-97h619l99 66-156 93H113Z" fill="#e4e9df"/>
+  <g fill="none" stroke="#a0afb0" stroke-width="2"><path d="M0 125q38 27 66 11m0 0q52 28 99 7M0 141q37 25 64 12"/></g>
+  <use href="#tree" x="122" y="222"/><use href="#tree" x="853" y="261"/><use href="#tree" x="876" y="252"/>
+  <!-- Substation and overhead connection -->
+  <g stroke="#48697b" fill="none" stroke-linejoin="round" stroke-width="3">
+    <path d="m47 279 20-165 21 165m-36-37 30-41-23-18 17-31M85 244l-31-40 25-22-17-30M38 152h58l-29-24ZM46 132h43l-22-18Z"/>
+    <path d="M39 152v8m55-8v8m-47-27v7m40-7v7"/>
   </g>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M67 139h67l25-14h74M253 139h52l27-15h23m37 10h50l38-20h25M505 125h-23l-40 22h-50m-37-12h-22l-25 15h-55"
-          stroke="#101e31" stroke-width="10"/>
-    <path d="M67 139h67l25-14h74" stroke="#517ca0" stroke-width="4"/>
-    <path d="M253 139h52l27-15h23m37 10h50l38-20h25" stroke="#b47142" stroke-width="4"/>
-    <path d="M505 125h-23l-40 22h-50m-37-12h-22l-25 15h-55" stroke="#45877e" stroke-width="3"/>
-    <path d="m108 134 8 5-8 5" stroke="#9bdbff" stroke-width="2.6"/>
-    <path d="M288 134l8 5-8 5M420 129l8 5-8 5" stroke="#ffd29b" stroke-width="2.6"/>
-    <path d="M292 146l-7 4 7 4M429 143l-7 4 7 4" stroke="#8df4d1" stroke-width="2"/>
-    <path class="pulse" d="M67 139h67l25-14h74" stroke="#9bdbff" stroke-width="4"/>
-    <path class="pulse thermal" d="M253 139h52l27-15h23M392 134h50l38-20h25" stroke="#ffd29b" stroke-width="4"/>
-    <path class="pulse return" d="M505 125h-23l-40 22h-50m-37-12h-22l-25 15h-55" stroke="#8df4d1" stroke-width="3"/>
+  <path d="m39 280 14-8h40l-13 8Z" fill="#9fada9"/>
+  <!-- Cutaway server hall, photovoltaic canopy and rooftop dry cooler -->
+  <path d="m157 275 62-38h245l-61 38Z" fill="#bac9c2"/>
+  <path d="M163 273V161l54-33v112Z" fill="#d0ddd9" stroke="#8fa9a6"/>
+  <path d="M217 133h234v108H217Z" fill="#dbe7e3" stroke="#96afac"/>
+  <path d="m155 161 65-41h244l-64 41Z" fill="#f8faf2" stroke="#a6bab3" stroke-width="2"/>
+  <path d="M155 161h245v9H155Z" fill="#91a9a8"/>
+  <path d="m400 161 64-41v8l-64 42Z" fill="#779391"/>
+  <g transform="matrix(1,0,.98,-.62,179,155)"><rect width="125" height="45" rx="2" fill="url(#roof)" stroke="#436c83" stroke-width="2"/></g>
+  <g transform="translate(335 130)"><path d="m0 0 24-15h94L95 0Z" fill="#f3f7ee" stroke="#90a4a2"/><path d="M0 0h95v20H0Z" fill="#9dafac"/><path d="m95 0 23-15v20l-23 15Z" fill="#819795"/><g transform="matrix(1,0,.65,.48,34,-7)"><use href="#fan"/></g><g transform="matrix(1,0,.65,.48,78,-7)"><use href="#fan"/></g><path d="M6 6h82M6 11h82M6 16h82" stroke="#607b7b"/></g>
+  <g class="exhaust">
+    <path d="M370 112c-7-9 8-13 2-23s2-13 2-17M411 109c-5-8 7-13 2-20s2-12 1-16"/>
   </g>
-  <g fill="none" stroke="#76918f" stroke-width="1.3" stroke-dasharray="2 4">
-    <path d="M59 145v37m160-40v40m153-52v52m117-51v51"/>
+  <g fill="#879d9b"><path d="M160 169h6v103h-6zM393 169h6v103h-6z"/></g>
+  <use href="#rack" x="177" y="186"/><use href="#rack" x="232" y="186"/><use href="#rack" x="287" y="186"/><use href="#rack" x="342" y="186"/>
+  <g stroke="#488b85" fill="none" stroke-width="3"><path d="M194 258v13h173v-13m-118 0v13m55-13v13"/></g>
+  <!-- Heat plant skid, insulated vessels and compressor -->
+  <path d="m484 272 34-22h87l-34 22Z" fill="#b6c5c0" stroke="#93a6a2"/>
+  <g fill="url(#metal)" stroke="#839c9e" stroke-width="1.5"><rect x="498" y="201" width="22" height="60" rx="9"/><rect x="525" y="193" width="23" height="68" rx="10"/></g>
+  <path d="M508 201v-12h28v6m0 44h28v10" fill="none" stroke="#bc6e41" stroke-width="5"/>
+  <path d="m552 235 12-8h33l-12 8Z" fill="#acbebb"/><path d="M552 235h33v29h-33Z" fill="#6f9290"/><path d="m585 235 12-8v28l-12 9Z" fill="#527674"/>
+  <path d="M558 242h20m-20 5h20m-20 5h20" stroke="#c7d6cf" stroke-width="2"/>
+  <!-- External heat customer -->
+  <path d="m685 250 34-21h100l-35 21Z" fill="#afbfb8"/>
+  <path d="M685 238v-59l31-15v15l31-15v15l30-15v74Z" fill="#eee4cd" stroke="#aa9e85"/>
+  <path d="m777 164 36-21v72l-36 23Z" fill="#c8bba0" stroke="#aa9e85"/>
+  <path d="m685 179 36-21 31-16-36 22Zm31 0 36-21 31-16-36 22Zm31 0 36-21 30-15-36 21Z" fill="#9baca6"/>
+  <rect x="692" y="188" width="77" height="27" fill="url(#glass)"/>
+  <path d="M746 216h17v22h-17Z" fill="#7d9790"/><use href="#tree" x="686" y="271"/>
+  <!-- Live routes. Return paths are drawn in the physical direction of flow. -->
+  <g class="pipe">
+    <use href="#supply" stroke="#386e99"/><use class="pulse" href="#supply" stroke="#d9f1ff"/>
+    <g class="delivery"><use href="#collect" stroke="#b76133"/><use class="pulse" href="#collect" stroke="#fff1b6"/><use href="#export" stroke="#ac542a"/><use class="pulse" href="#export" stroke="#ffe3a7"/><use href="#return" stroke="#267d73"/><use class="pulse" href="#return" stroke="#d6f2dc"/></g>
+    <g class="cooling"><use href="#bypass" stroke="#c07848"/><use class="pulse" href="#bypass" stroke="#ffeac2"/><use href="#cool" stroke="#398278"/><use class="pulse" href="#cool" stroke="#cdecdc"/></g>
   </g>
-  <g transform="translate(59 49)" stroke="#94c7ee" stroke-width="2" fill="none" stroke-linejoin="round">
-    <path d="m-13 84 13-75 13 75M-9 67 8 50M9 67-8 50m2-16L4 19M6 34-4 19M-23 36h46M-18 22h36"/>
-    <path d="M-22 37v7m45-7v7M-17 23v5m34-5v5"/>
-  </g>
-  <path d="m153 139 24-15h105l-25 15Z" fill="#334f63" stroke="#587a91"/>
-  <use href="#server" x="158" y="60"/>
-  <use href="#server" x="198" y="60"/>
-  <use href="#server" x="238" y="60"/>
-  <g transform="translate(349 74)">
-    <path d="M0 7 11 0h45L45 7Z" fill="#7094a9"/>
-    <path d="M45 7 56 0v43l-11 8Z" fill="#25465d" stroke="#65899e"/>
-    <rect y="7" width="45" height="44" rx="3" fill="#3d657c" stroke="#86a9ba"/>
-    <circle cx="22" cy="29" r="13" fill="#132c41" stroke="#a0bcc8"/>
-    <g class="rotor" fill="#91c6cf">
-      <path id="blade" d="M22 29c-6-2-8-7-5-9 3-2 7 2 5 9Z"/>
-      <use href="#blade" transform="rotate(120 22 29)"/>
-      <use href="#blade" transform="rotate(240 22 29)"/>
-    </g>
-    <circle cx="22" cy="29" r="4" fill="#a7e6da"/>
-  </g>
-  <g transform="translate(469 55)">
-    <path d="M0 20h35v40H0z" fill="#597b8d" stroke="#8fa9b8"/>
-    <path d="m35 20 13-7v39l-13 8z" fill="#304b61" stroke="#68869c"/>
-    <path d="M-4 20 16 4l23 16Zm20-16 13-7 23 16-13 7Z" fill="#98aeb9"/>
-    <path d="M7 30h8v9H7Zm14 0h8v9h-8ZM14 46h8v14h-8z" fill="#ffc488"/>
-  </g>
+  <g transform="translate(775 248)"><rect x="-12" y="-8" width="26" height="17" rx="3" fill="#f8fbef" stroke="#75918a" stroke-width="2"/><circle r="5" fill="#dae7dc" stroke="#637c72"/><path d="m0 0 3-3" stroke="#55756b" stroke-width="2"/></g>
+  <g class="outage-only" transform="translate(699 313)"><circle r="9" fill="#fff7ea" stroke="#a14b23" stroke-width="2"/><path d="m-4-4 8 8m0-8-8 8" stroke="#9f482b" stroke-width="2"/></g>
+  <g stroke="#a0aca4" fill="none" stroke-dasharray="3 5"><path d="M68 317v65m208-80v80m265-106v106m224-58v58"/></g>
 </svg>

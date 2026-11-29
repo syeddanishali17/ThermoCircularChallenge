@@ -116,6 +116,16 @@ def test_stress_sensitivity_and_hourly_bundle(app):
     assert len(app.session_state["hourly_bundle"][1]) > 100_000
 
 
+def test_campus_outage_only_changes_the_illustration(app):
+    button(app, "Show buyer outage").click().run()
+    assert button(app, "Show heat delivery")
+    assert app.session_state.filtered_state.get("custom_run") is None
+    assert any("The heat pump stops" in block.proto.body for block in app.get("html"))
+    button(app, "Show heat delivery").click().run()
+    assert button(app, "Show buyer outage")
+    assert app.session_state.filtered_state.get("custom_run") is None
+
+
 def test_preset_and_animation_state(app):
     button(app, "Pause campus animation").click().run()
     assert button(app, "Play campus animation")

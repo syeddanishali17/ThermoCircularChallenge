@@ -25,22 +25,30 @@ def hero(*, show_lab=False):
         "Ein österreichisches Rechenzentrumskonzept, das Serverabwärme nutzbar macht. Die Server bleiben auch dann gekühlt, wenn der Abnehmer keine Wärme braucht.",
     )
     paused = st.session_state.get("campus_motion_paused", False)
-    source = svg_asset("campus-flow.svg", paused)
-    still = source if paused else svg_asset("campus-flow.svg", True)
+    offline = st.session_state.get("campus_buyer_offline", False)
+    source = svg_asset("campus-flow.svg", paused, offline)
+    still = source if paused else svg_asset("campus-flow.svg", True, offline)
     equipment = (tr("Grid", "Netz"), tr("Servers", "Server"),
                  tr("Heat pump", "Wärme\u00adpumpe"), tr("Heat user", "Ab\u00adnehmer"))
     equipment_labels = "".join(f"<span>{escape(label)}</span>" for label in equipment)
+    state = (tr("Heat buyer offline", "Keine Wärmeabnahme") if offline else
+             tr("Heat delivery", "Wärmelieferung"))
+    explanation = (tr("The heat pump stops. The dry coolers keep the servers running.",
+                      "Die Wärmepumpe steht. Die Trockenkühler kühlen die Server weiter.") if offline else
+                   tr("The heat pump lifts the temperature of captured server heat for the nearby customer.",
+                      "Die Wärmepumpe hebt die Temperatur der Serverabwärme für den Abnehmer an."))
     mark = svg_asset("thermocircular-mark.svg")
-    alt = tr("Conceptual data centre with server racks, a heat pump, and pipes serving external buildings.",
-             "Schematisches Rechenzentrum mit Serverracks, Wärmepumpe und Leitungen zu externen Gebäuden.")
+    alt = tr("Campus cutaway with rooftop solar, liquid-cooled racks, independent dry coolers, a heat pump and a customer heat meter.",
+             "Campus im Schnitt mit Photovoltaik, flüssiggekühlten Racks, unabhängigen Trockenkühlern, Wärmepumpe und Wärmezähler beim Abnehmer.")
     st.html(f"""<section class="tc-hero">
         <div>
           <div class="tc-hero-brand"><img src="{mark}" alt=""><div class="tc-kicker">Infineon InnoScope Challenge 2026</div></div>
-          <h1>ThermoCircular<br><span>AI Campus</span></h1><p>{escape(intro)}</p>
+          <h1>ThermoCircular <span>AI Campus</span></h1><p>{escape(intro)}</p>
           <div class="tc-team"><strong>Syed Danish Ali &amp; Lara Haselsteiner</strong>
             <span>TU Wien (Technische Universität Wien)</span></div>
         </div>
         <figure class="tc-campus">
+          <div class="tc-scene-heading">{escape(tr("Campus cutaway", "Campus im Schnitt"))}<small>{escape(tr("Concept illustration", "Konzeptdarstellung"))}</small></div>
           <img class="tc-motion-art" src="{source}" alt="{escape(alt)}">
           <img class="tc-still-art" src="{still}" alt="{escape(alt)}">
           <div class="tc-equipment">{equipment_labels}</div>
@@ -49,22 +57,32 @@ def hero(*, show_lab=False):
             <span class="tc-heat-flow">{escape(tr("Recovered heat", "Abwärme"))}</span>
             <span class="tc-return-flow">{escape(tr("Return water", "Rücklaufwasser"))}</span>
           </figcaption>
+          <div class="tc-scene-state" aria-live="polite"><strong>{escape(state)}</strong> {escape(explanation)}</div>
         </figure>
         <div class="tc-brief"><dl>{rows}</dl></div>
     </section>""")
     with st.container(key="campus_animation_control"):
         if show_lab:
-            lab, motion = st.columns(2)
+            lab, mode, motion = st.columns(3)
             lab.button(tr("Open scenario lab", "Szenarien öffnen"), type="primary", on_click=navigate,
                        args=("Scenario lab",), icon=":material/tune:")
         else:
-            motion = st
+            mode, motion = st.columns(2)
+        mode.button(tr("Show heat delivery", "Wärmelieferung zeigen") if offline
+                    else tr("Show buyer outage", "Abnahmeausfall zeigen"),
+                    on_click=toggle_campus_buyer, key="campus_buyer",
+                    help=tr("Switch the illustration between useful heat delivery and independent cooling.",
+                            "Zwischen Wärmelieferung und unabhängiger Kühlung in der Grafik wechseln."))
         motion.button(tr("Play campus animation", "Campus-Animation abspielen") if paused
                   else tr("Pause campus animation", "Campus-Animation pausieren"),
                   key="campus_motion", on_click=toggle_campus_motion,
                   icon=":material/play_arrow:" if paused else ":material/pause:",
                   help=tr("Start or stop the moving energy flows in the campus illustration.",
                           "Die animierten Energieflüsse in der Campusgrafik starten oder anhalten."))
+
+
+def toggle_campus_buyer():
+    st.session_state["campus_buyer_offline"] = not st.session_state.get("campus_buyer_offline", False)
 
 
 def toggle_campus_motion():

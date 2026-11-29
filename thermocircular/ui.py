@@ -93,11 +93,13 @@ def option_labels(options, translate):
     return labels.__getitem__
 
 
-@lru_cache(maxsize=3)
-def svg_asset(filename, paused=False):
+@lru_cache(maxsize=6)
+def svg_asset(filename, paused=False, buyer_offline=False):
     svg = (ROOT / "assets" / filename).read_text(encoding="utf-8")
+    if buyer_offline:
+        svg = svg.replace("<svg ", '<svg class="offline" ', 1)
     if paused:
-        svg = svg.replace("</style>", ".pulse, .rotor { animation-play-state: paused; }\n</style>")
+        svg = svg.replace("</style>", "* { animation-play-state: paused !important; }\n</style>")
     return "data:image/svg+xml;base64," + b64encode(svg.encode()).decode("ascii")
 
 

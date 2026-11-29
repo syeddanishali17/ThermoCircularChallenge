@@ -103,7 +103,7 @@ body:has(.tc-context[lang="de"]) [data-testid="stSidebarCollapseButton"] button:
 .tc-hero {
   border: 1px solid var(--line); border-radius: 1rem; color: var(--ink);
   background: var(--surface); box-shadow: var(--shadow); padding: clamp(1.25rem, 3vw, 2.3rem);
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.8fr);
   gap: clamp(1rem, 2.6vw, 1.85rem); align-items: center;
 }
 .tc-hero-brand { display: flex; align-items: center; gap: .6rem; margin-bottom: .7rem; }
@@ -112,10 +112,10 @@ body:has(.tc-context[lang="de"]) [data-testid="stSidebarCollapseButton"] button:
   color: var(--teal); font-size: .875rem; line-height: 1.25; font-weight: 680;
 }
 .tc-hero h1 {
-  color: var(--ink); font-size: clamp(2.25rem, 5.5cqi, 3.9rem) !important;
+  color: var(--ink); font-size: clamp(1.85rem, 3.15cqi, 2.45rem) !important;
   letter-spacing: -.045em !important; line-height: 1.04 !important; margin: 0 0 .7rem; padding: 0;
 }
-.tc-hero h1 span { color: var(--teal); }
+.tc-hero h1 span { color: var(--teal); white-space: nowrap; }
 .tc-hero p { max-width: 43ch; color: var(--muted); font-size: clamp(1.06rem, 1.45vw, 1.22rem); line-height: 1.45; margin: 0; }
 .tc-team { display: grid; gap: .08rem; margin-top: 1rem; line-height: 1.35; }
 .tc-team strong { color: var(--ink); font-size: 1rem; font-weight: 670; }
@@ -133,10 +133,15 @@ body:has(.tc-context[lang="de"]) [data-testid="stSidebarCollapseButton"] button:
 .tc-brief dl > div:last-child dd { color: var(--heat); }
 .tc-brief sub, .tc-kpi sub { font-size: .74em; line-height: 0; }
 .tc-campus {
-  margin: 0; min-width: 0; padding: clamp(.75rem, 2cqi, 1.3rem);
-  background: radial-gradient(ellipse at 70% 20%, #234641, var(--illustration) 72%);
-  border: 1px solid #2c4b45; border-radius: .78rem;
+  margin: 0; min-width: 0; overflow: hidden;
+  background: #f3f6ed;
+  border: 1px solid #c3d2c8; border-radius: .78rem;
 }
+.tc-scene-heading, .tc-scene-state { background: white; padding: .65rem .9rem; color: var(--ink); }
+.tc-scene-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; font-size: 1.08rem; font-weight: 700; }
+.tc-scene-heading small { font-size: .82rem; color: var(--muted); font-weight: 500; }
+.tc-scene-state { font-size: .96rem; line-height: 1.4; border-top: 1px solid var(--line); }
+.tc-scene-state strong { color: var(--teal); margin-right: .3rem; }
 .tc-campus img { width: 100%; display: block; }
 .tc-campus .tc-still-art { display: none; }
 @media (prefers-reduced-motion: reduce) {
@@ -144,19 +149,19 @@ body:has(.tc-context[lang="de"]) [data-testid="stSidebarCollapseButton"] button:
   .tc-campus .tc-still-art { display: block; }
 }
 .tc-equipment {
-  display: grid; grid-template-columns: 22% 37% 21% 20%; text-align: center;
-  color: #f1f7f4; font-size: .93rem; font-weight: 650; line-height: 1.25;
+  display: grid; grid-template-columns: 15% 33% 25% 27%; text-align: center;
+  background: #eef1e6; padding-bottom: .55rem; color: var(--ink); font-size: .93rem; font-weight: 650; line-height: 1.25;
 }
 .tc-equipment span { min-width: 0; overflow-wrap: anywhere; }
-.tc-campus figcaption { border-top: 1px solid #44615a; margin-top: .8rem; padding-top: .65rem; display: flex; flex-wrap: wrap; gap: .4rem .9rem; justify-content: center; }
-.tc-campus figcaption span { font-size: .875rem; color: #edf2ef; }
+.tc-campus figcaption { border-top: 1px solid #cbd7c8; padding: .5rem .65rem; display: flex; flex-wrap: wrap; gap: .4rem .9rem; justify-content: center; }
+.tc-campus figcaption span { font-size: .875rem; color: var(--ink); }
 .tc-campus figcaption span::before {
   content: ""; display: inline-block; width: .7rem; height: .21rem; vertical-align: .18rem;
   margin-right: .35rem; border-radius: 1rem; background: var(--flow);
 }
-.tc-electric-flow { --flow: #9bdbff; }
-.tc-heat-flow { --flow: #ffd29b; }
-.tc-return-flow { --flow: #8df4d1; }
+.tc-electric-flow { --flow: var(--electric); }
+.tc-heat-flow { --flow: var(--heat); }
+.tc-return-flow { --flow: #267d73; }
 .tc-campus .tc-return-flow::before { background: none; height: 0; border-top: 2px dashed var(--flow); }
 .st-key-campus_animation_control [data-testid='stColumn']:last-child [data-testid='stButton'] { text-align: right; }
 .st-key-campus_animation_control button { border-color: var(--line); }
@@ -300,9 +305,9 @@ body:has(.tc-context[lang="de"]) [data-testid="stSidebarCollapseButton"] button:
 @media (prefers-reduced-motion: reduce) {
   [data-testid="stButton"] button, [data-testid="stDownloadButton"] button { transition: none; }
 }
-@container (max-width: 690px) {
+@container (max-width: 800px) {
   .tc-hero { grid-template-columns: 1fr; gap: .95rem; }
-  .tc-hero h1 { font-size: clamp(2.2rem, 8.5cqi, 3.35rem) !important; }
+  .tc-hero h1 { font-size: clamp(1.7rem, 5cqi, 2rem) !important; }
 }
 @container (max-width: 570px) {
   .tc-schematic { display: none; }
@@ -315,6 +320,7 @@ body:has(.tc-context[lang="de"]) [data-testid="stSidebarCollapseButton"] button:
   .tc-context { min-height: auto; }
   .st-key-workspace_bar [data-testid="stColumn"]:first-child { flex: 1 1 44% !important; min-width: 0 !important; }
   .st-key-workspace_bar [data-testid="stColumn"]:last-child { flex: 1 1 51% !important; min-width: 0 !important; }
+  .tc-hero .tc-campus { margin-inline: -.65rem; }
   .tc-brief dl, .tc-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
   .tc-kpi { padding: .68rem .7rem; }
   .tc-kpi dt { font-size: .94rem; }
