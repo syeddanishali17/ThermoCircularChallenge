@@ -100,11 +100,14 @@ body:has(.tc-context[lang="de"]) [data-testid="stSidebarCollapseButton"] button:
 }
 .tc-mode.custom { background: var(--blue-wash); color: var(--electric); border-color: #bdcddd; }
 
-.tc-hero {
+.st-key-campus_hero_group {
+  --hero-gutter: clamp(1rem, 2.6vw, 1.85rem);
   border: 1px solid var(--line); border-radius: 1rem; color: var(--ink);
   background: var(--surface); box-shadow: var(--shadow); padding: clamp(1.25rem, 3vw, 2.3rem);
+}
+.tc-hero {
   display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.8fr);
-  gap: clamp(1rem, 2.6vw, 1.85rem); align-items: center;
+  gap: var(--hero-gutter); align-items: center;
 }
 .tc-hero-brand { display: flex; align-items: center; gap: .6rem; margin-bottom: .7rem; }
 .tc-hero-brand img { width: 2rem; height: 2rem; flex: 0 0 auto; }
@@ -143,19 +146,31 @@ body:has(.tc-context[lang="de"]) [data-testid="stSidebarCollapseButton"] button:
 .tc-scene-state { font-size: .96rem; line-height: 1.4; border-top: 1px solid var(--line); }
 .tc-scene-state strong { color: var(--teal); margin-right: .3rem; }
 .tc-campus img { width: 100%; display: block; }
-.tc-campus .tc-still-art { display: none; }
+.tc-campus-scene { position: relative; container-type: inline-size; }
+.tc-campus .tc-still-art, .st-key-campus_auto_play { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .tc-campus .tc-motion-art { display: none; }
-  .tc-campus .tc-still-art { display: block; }
+  .tc-motion-auto .tc-motion-art, .st-key-campus_auto_pause { display: none; }
+  .tc-motion-auto .tc-still-art, .st-key-campus_auto_play { display: block; }
+}
+.tc-callout {
+  position: absolute; top: 4.5%; transform: translateX(-50%);
+  color: #2a5353; background: #f7fbfa; border: 1px solid #bbd0cd;
+  border-radius: .32rem; padding: .1rem .36rem;
+  white-space: nowrap; font-size: clamp(.65rem, 2.1cqi, .875rem); font-weight: 650;
+}
+.tc-solar-label { left: 24%; }
+.tc-cooler-label { left: 46%; }
+@container (max-width: 410px) {
+  .tc-cooler-label { left: 51%; }
 }
 .tc-equipment {
   display: grid; grid-template-columns: 15% 33% 25% 27%; text-align: center;
   background: #eef1e6; padding-bottom: .55rem; color: var(--ink); font-size: .93rem; font-weight: 650; line-height: 1.25;
 }
 .tc-equipment span { min-width: 0; overflow-wrap: anywhere; }
-.tc-campus figcaption { border-top: 1px solid #cbd7c8; padding: .5rem .65rem; display: flex; flex-wrap: wrap; gap: .4rem .9rem; justify-content: center; }
-.tc-campus figcaption span { font-size: .875rem; color: var(--ink); }
-.tc-campus figcaption span::before {
+.tc-flow-legend { border-top: 1px solid #cbd7c8; padding: .5rem .65rem; display: flex; flex-wrap: wrap; gap: .4rem .9rem; justify-content: center; }
+.tc-flow-legend span { font-size: .875rem; color: var(--ink); }
+.tc-flow-legend span::before {
   content: ""; display: inline-block; width: .7rem; height: .21rem; vertical-align: .18rem;
   margin-right: .35rem; border-radius: 1rem; background: var(--flow);
 }
@@ -163,9 +178,13 @@ body:has(.tc-context[lang="de"]) [data-testid="stSidebarCollapseButton"] button:
 .tc-heat-flow { --flow: var(--heat); }
 .tc-return-flow { --flow: #267d73; }
 .tc-campus .tc-return-flow::before { background: none; height: 0; border-top: 2px dashed var(--flow); }
-.st-key-campus_animation_control [data-testid='stColumn']:last-child [data-testid='stButton'] { text-align: right; }
+.st-key-campus_animation_control {
+  width: calc((100% - var(--hero-gutter)) * 1.8 / 2.6);
+  align-self: flex-end;
+}
 .st-key-campus_animation_control button { border-color: var(--line); }
-@media (prefers-reduced-motion: reduce) { .st-key-campus_motion { display: none; } }
+.st-key-campus_animation_control [data-testid="stColumn"] { min-width: 0; }
+
 
 .st-key-project_story [data-testid="stMarkdownContainer"] { max-width: 76ch; }
 .st-key-project_story [data-testid="stMarkdownContainer"] p { line-height: 1.6; font-size: 1.06rem; }
@@ -307,6 +326,7 @@ body:has(.tc-context[lang="de"]) [data-testid="stSidebarCollapseButton"] button:
 }
 @container (max-width: 800px) {
   .tc-hero { grid-template-columns: 1fr; gap: .95rem; }
+  .st-key-campus_animation_control { width: 100%; }
   .tc-hero h1 { font-size: clamp(1.7rem, 5cqi, 2rem) !important; }
 }
 @container (max-width: 570px) {
@@ -331,6 +351,7 @@ body:has(.tc-context[lang="de"]) [data-testid="stSidebarCollapseButton"] button:
   .st-key-overview_actions [data-testid="stColumn"] {
     flex: 1 1 calc(50% - .6rem) !important; min-width: calc(50% - .6rem) !important;
   }
+  .st-key-campus_animation_control button { padding-inline: .45rem; min-height: 3.6rem; }
   .st-key-jury_controls [data-testid="stHorizontalBlock"] { flex-wrap: nowrap; gap: .4rem; }
   .st-key-jury_controls [data-testid="stColumn"] {
     flex: 1 1 0 !important; min-width: 0 !important;

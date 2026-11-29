@@ -12,6 +12,14 @@ from .ui import BACKUP, BLUE, HEAT, INK, activate_preset, baseline, engineering_
 
 
 def hero(*, show_lab=False):
+    with st.container(key="campus_hero_group"):
+        campus_hero()
+    if show_lab:
+        st.button(tr("Open scenario lab", "Szenarien öffnen"), type="primary", on_click=navigate,
+                  args=("Scenario lab",), key="campus_lab", icon=":material/tune:")
+
+
+def campus_hero():
     details = (
         (tr("Initial computing capacity", "IT-Leistung zum Start"), "50 MW"),
         (tr("Computing capacity at full build", "IT-Leistung im Vollausbau"), "75 MW"),
@@ -24,9 +32,9 @@ def hero(*, show_lab=False):
         "An Austrian data centre concept that turns server waste heat into a useful heat supply. The servers stay cool even when the customer needs no heat.",
         "Ein österreichisches Rechenzentrumskonzept, das Serverabwärme nutzbar macht. Die Server bleiben auch dann gekühlt, wenn der Abnehmer keine Wärme braucht.",
     )
-    paused = st.session_state.get("campus_motion_paused", False)
+    paused = st.session_state.get("campus_motion_paused")
     offline = st.session_state.get("campus_buyer_offline", False)
-    source = svg_asset("campus-flow.svg", paused, offline)
+    source = svg_asset("campus-flow.svg", bool(paused), offline)
     still = source if paused else svg_asset("campus-flow.svg", True, offline)
     equipment = (tr("Grid", "Netz"), tr("Servers", "Server"),
                  tr("Heat pump", "Wärme\u00adpumpe"), tr("Heat user", "Ab\u00adnehmer"))
@@ -49,44 +57,55 @@ def hero(*, show_lab=False):
         </div>
         <figure class="tc-campus">
           <div class="tc-scene-heading">{escape(tr("Campus cutaway", "Campus im Schnitt"))}<small>{escape(tr("Concept illustration", "Konzeptdarstellung"))}</small></div>
-          <img class="tc-motion-art" src="{source}" alt="{escape(alt)}">
-          <img class="tc-still-art" src="{still}" alt="{escape(alt)}">
+          <div class="tc-campus-scene{' tc-motion-auto' if paused is None else ''}">
+            <img class="tc-motion-art" src="{source}" alt="{escape(alt)}">
+            <img class="tc-still-art" src="{still}" alt="{escape(alt)}">
+            <div class="tc-callout tc-solar-label" aria-hidden="true">{escape(tr("Rooftop solar", "Photovoltaik"))}</div>
+            <div class="tc-callout tc-cooler-label" aria-hidden="true">{escape(tr("Dry coolers", "Trockenkühler"))}</div>
+          </div>
           <div class="tc-equipment">{equipment_labels}</div>
           <figcaption>
-            <span class="tc-electric-flow">{escape(tr("Grid power", "Netzstrom"))}</span>
-            <span class="tc-heat-flow">{escape(tr("Recovered heat", "Abwärme"))}</span>
-            <span class="tc-return-flow">{escape(tr("Return water", "Rücklaufwasser"))}</span>
+            <div class="tc-flow-legend">
+              <span class="tc-electric-flow">{escape(tr("Grid power", "Netzstrom"))}</span>
+              <span class="tc-heat-flow">{escape(tr("Recovered heat", "Abwärme"))}</span>
+              <span class="tc-return-flow">{escape(tr("Return water", "Rücklaufwasser"))}</span>
+            </div>
+            <div class="tc-scene-state" aria-live="polite"><strong>{escape(state)}</strong> {escape(explanation)}</div>
           </figcaption>
-          <div class="tc-scene-state" aria-live="polite"><strong>{escape(state)}</strong> {escape(explanation)}</div>
         </figure>
-        <div class="tc-brief"><dl>{rows}</dl></div>
     </section>""")
     with st.container(key="campus_animation_control"):
-        if show_lab:
-            lab, mode, motion = st.columns(3)
-            lab.button(tr("Open scenario lab", "Szenarien öffnen"), type="primary", on_click=navigate,
-                       args=("Scenario lab",), icon=":material/tune:")
-        else:
-            mode, motion = st.columns(2)
+        mode, motion = st.columns(2)
         mode.button(tr("Show heat delivery", "Wärmelieferung zeigen") if offline
                     else tr("Show buyer outage", "Abnahmeausfall zeigen"),
-                    on_click=toggle_campus_buyer, key="campus_buyer",
+                    on_click=toggle_campus_buyer, key="campus_buyer", width="stretch",
                     help=tr("Switch the illustration between useful heat delivery and independent cooling.",
                             "Zwischen Wärmelieferung und unabhängiger Kühlung in der Grafik wechseln."))
-        motion.button(tr("Play campus animation", "Campus-Animation abspielen") if paused
-                  else tr("Pause campus animation", "Campus-Animation pausieren"),
-                  key="campus_motion", on_click=toggle_campus_motion,
-                  icon=":material/play_arrow:" if paused else ":material/pause:",
-                  help=tr("Start or stop the moving energy flows in the campus illustration.",
-                          "Die animierten Energieflüsse in der Campusgrafik starten oder anhalten."))
+        with motion:
+            if paused is None:
+                with st.container(key="campus_auto_pause"):
+                    campus_motion_button(False)
+                with st.container(key="campus_auto_play"):
+                    campus_motion_button(True)
+            else:
+                campus_motion_button(paused)
+    st.html(f'<div class="tc-brief"><dl>{rows}</dl></div>')
 
 
 def toggle_campus_buyer():
     st.session_state["campus_buyer_offline"] = not st.session_state.get("campus_buyer_offline", False)
 
 
-def toggle_campus_motion():
-    st.session_state["campus_motion_paused"] = not st.session_state.get("campus_motion_paused", False)
+def campus_motion_button(paused):
+    st.button(tr("Play campus animation", "Campus-Animation abspielen") if paused
+              else tr("Pause campus animation", "Campus-Animation pausieren"),
+              key="campus_play" if paused else "campus_pause", on_click=set_campus_motion,
+              args=(not paused,), width="stretch",
+              icon=":material/play_arrow:" if paused else ":material/pause:")
+
+
+def set_campus_motion(paused):
+    st.session_state["campus_motion_paused"] = paused
 
 
 def project_story():

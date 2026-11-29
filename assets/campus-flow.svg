@@ -11,15 +11,15 @@
     <g id="fan"><circle r="15" fill="#dce8e6" stroke="#678184" stroke-width="2"/><g class="rotor" fill="#597e81"><path id="blade" d="M0 0C-8 0-14-5-10-9-5-13 1-6 0 0Z"/><use href="#blade" transform="rotate(90)"/><use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(270)"/></g><circle r="3" fill="#e2ebe6"/></g>
     <g id="tree"><ellipse cy="2" rx="15" ry="4" fill="#a7bba7"/><path d="M0 1v-28" stroke="#6f7562" stroke-width="3"/><path d="M-2-10c-17 1-16-18-9-22-3-13 13-19 19-9 14 1 14 18 7 21 0 8-9 13-17 10Z" fill="#96b89b"/><path d="M1-13v-20m0 11 6-6" stroke="#648f79" fill="none"/></g>
     <path id="supply" d="M74 283v25h117l31-18h79"/>
-    <path id="collect" d="M309 277h115l26-16h53"/>
-    <path id="export" d="M587 265h24v48h91l30-18h43v-39"/>
-    <path id="return" d="M785 256v48h-51l-30 18H600v-47h-13"/>
+    <path id="collect" d="M309 277h115l26-16h50"/>
+    <path id="export" d="M587 263h29v50h77l32-18h48v-28"/>
+    <path id="return" d="M791 267v45h-60l-33 20H595v-50h-8"/>
     <path id="bypass" d="M403 277v-58l26-15v-57"/>
     <path id="cool" d="M440 147v65l-26 15v60H310"/>
   </defs>
   <style>
-    .pipe { fill:none; stroke-linejoin:round; stroke-linecap:round; stroke-width:6 }
-    .pulse { stroke-width:3; stroke-dasharray:6 25; animation:travel 2s linear infinite }
+    .pipe { fill:none; stroke-linejoin:round; stroke-linecap:round; stroke-width:10 }
+    .pulse { stroke-width:3.5; stroke-dasharray:11 27; animation:travel 2.1s linear infinite }
     .exhaust { fill:none; stroke:#548884; stroke-width:2.4; stroke-linecap:round; stroke-dasharray:6 16; animation:vent 3s linear infinite }
     .offline .exhaust { animation-duration:1.6s }
     .rotor { animation:spin 4s linear infinite }
@@ -27,10 +27,10 @@
     .offline .delivery .pulse,.outage-only { display:none }
     .offline .outage-only { display:inline }
     .offline .cooling .pulse { animation-duration:1.2s }
-    @keyframes travel { to { stroke-dashoffset:-31 } }
+    @keyframes travel { to { stroke-dashoffset:-38 } }
     @keyframes vent { to { stroke-dashoffset:-22 } }
     @keyframes spin { to { transform:rotate(360deg) } }
-    @media(prefers-reduced-motion:reduce){.rotor,.pulse,.exhaust{animation:none}}
+    .pipe .direction { stroke: #fffbed; stroke-width: 2.8 }
   </style>
   <rect width="900" height="405" fill="url(#sky)"/>
   <circle cx="760" cy="58" r="25" fill="#ffefc5"/>
@@ -63,25 +63,43 @@
   <use href="#rack" x="177" y="186"/><use href="#rack" x="232" y="186"/><use href="#rack" x="287" y="186"/><use href="#rack" x="342" y="186"/>
   <g stroke="#488b85" fill="none" stroke-width="3"><path d="M194 258v13h173v-13m-118 0v13m55-13v13"/></g>
   <!-- Heat plant skid, insulated vessels and compressor -->
+  <g transform="translate(545 265) scale(1.25) translate(-545 -265)">
   <path d="m484 272 34-22h87l-34 22Z" fill="#b6c5c0" stroke="#93a6a2"/>
   <g fill="url(#metal)" stroke="#839c9e" stroke-width="1.5"><rect x="498" y="201" width="22" height="60" rx="9"/><rect x="525" y="193" width="23" height="68" rx="10"/></g>
   <path d="M508 201v-12h28v6m0 44h28v10" fill="none" stroke="#bc6e41" stroke-width="5"/>
   <path d="m552 235 12-8h33l-12 8Z" fill="#acbebb"/><path d="M552 235h33v29h-33Z" fill="#6f9290"/><path d="m585 235 12-8v28l-12 9Z" fill="#527674"/>
   <path d="M558 242h20m-20 5h20m-20 5h20" stroke="#c7d6cf" stroke-width="2"/>
+  </g>
   <!-- External heat customer -->
+  <g transform="translate(775 245) scale(1.1) translate(-775 -245)">
   <path d="m685 250 34-21h100l-35 21Z" fill="#afbfb8"/>
   <path d="M685 238v-59l31-15v15l31-15v15l30-15v74Z" fill="#eee4cd" stroke="#aa9e85"/>
   <path d="m777 164 36-21v72l-36 23Z" fill="#c8bba0" stroke="#aa9e85"/>
   <path d="m685 179 36-21 31-16-36 22Zm31 0 36-21 31-16-36 22Zm31 0 36-21 30-15-36 21Z" fill="#9baca6"/>
   <rect x="692" y="188" width="77" height="27" fill="url(#glass)"/>
   <path d="M746 216h17v22h-17Z" fill="#7d9790"/><use href="#tree" x="686" y="271"/>
+  </g>
+  <!-- Softer outlines improve visibility against the terrain. -->
+  <g class="pipe" style="stroke-width:14;stroke:#f7f4e7">
+    <use href="#supply"/><use href="#bypass"/><use href="#cool"/>
+    <g class="delivery"><use href="#collect"/><use href="#export"/><use href="#return"/></g>
+  </g>
   <!-- Live routes. Return paths are drawn in the physical direction of flow. -->
   <g class="pipe">
     <use href="#supply" stroke="#386e99"/><use class="pulse" href="#supply" stroke="#d9f1ff"/>
     <g class="delivery"><use href="#collect" stroke="#b76133"/><use class="pulse" href="#collect" stroke="#fff1b6"/><use href="#export" stroke="#ac542a"/><use class="pulse" href="#export" stroke="#ffe3a7"/><use href="#return" stroke="#267d73"/><use class="pulse" href="#return" stroke="#d6f2dc"/></g>
     <g class="cooling"><use href="#bypass" stroke="#c07848"/><use class="pulse" href="#bypass" stroke="#ffeac2"/><use href="#cool" stroke="#398278"/><use class="pulse" href="#cool" stroke="#cdecdc"/></g>
   </g>
-  <g transform="translate(775 248)"><rect x="-12" y="-8" width="26" height="17" rx="3" fill="#f8fbef" stroke="#75918a" stroke-width="2"/><circle r="5" fill="#dae7dc" stroke="#637c72"/><path d="m0 0 3-3" stroke="#55756b" stroke-width="2"/></g>
-  <g class="outage-only" transform="translate(699 313)"><circle r="9" fill="#fff7ea" stroke="#a14b23" stroke-width="2"/><path d="m-4-4 8 8m0-8-8 8" stroke="#9f482b" stroke-width="2"/></g>
+  <g class="pipe">
+    <path class="direction" d="m148 304 6 4-6 4m219-39 6 4-6 4M399 247l4-6 4 6"/>
+    <g class="delivery"><path class="direction" d="m648 309 6 4-6 4m32 11-6 4 6 4"/></g>
+  </g>
+  <g transform="translate(782 255) scale(1.32)"><rect x="-12" y="-8" width="26" height="17" rx="3" fill="#f8fbef" stroke="#75918a" stroke-width="2"/><circle r="5" fill="#dae7dc" stroke="#637c72"/><path d="m0 0 3-3" stroke="#55756b" stroke-width="2"/></g>
+  <g class="outage-only" transform="translate(678 313)"><circle r="9" fill="#fff7ea" stroke="#a14b23" stroke-width="2"/><path d="m-4-4 8 8m0-8-8 8" stroke="#9f482b" stroke-width="2"/></g>
+  <g stroke="#739693" fill="none" stroke-dasharray="3 5">
+    <path d="M219 70v42l13 12m192-54v33"/>
+    <circle cx="232" cy="124" r="3" fill="#5f8b83" stroke="none"/>
+    <circle cx="424" cy="103" r="3" fill="#5f8b83" stroke="none"/>
+  </g>
   <g stroke="#a0aca4" fill="none" stroke-dasharray="3 5"><path d="M68 317v65m208-80v80m265-106v106m224-58v58"/></g>
 </svg>
